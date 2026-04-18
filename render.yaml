@@ -8,9 +8,7 @@ services:
     plan: free
     envVars:
       - key: SPRING_DATASOURCE_URL
-        fromDatabase:
-          name: pay-roll-db
-          property: connectionString
+        value: jdbc:postgresql://${pay-roll-db.host}:${pay-roll-db.port}/${pay-roll-db.database}
       - key: SPRING_DATASOURCE_USERNAME
         fromDatabase:
           name: pay-roll-db
